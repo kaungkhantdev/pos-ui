@@ -17,7 +17,7 @@
 <body class="h-screen flex flex-col">
 
 <main class="bg-gray-100 flex-1 overflow-hidden">
-    <div class="container mx-auto h-full grid grid-cols-[1fr_22rem] gap-4 py-4 overflow-hidden">
+    <div class="container mx-auto h-full grid grid-cols-[1fr_22rem] gap-4 p-4 overflow-hidden">
 
         <!-- ===== LEFT: USER LIST ===== -->
         <div class="flex flex-col gap-4 overflow-hidden">
@@ -59,7 +59,7 @@
             <!-- Toolbar -->
             <div class="flex items-center justify-between shrink-0">
                 <p class="text-sm text-gray-500"><span class="font-bold text-gray-900">5</span> users</p>
-                <button onclick="document.getElementById('modal-add-user').showModal()"
+                <button onclick="location.href='user-add.html'"
                         class="btn btn-sm bg-orange-500 text-white border-0 hover:bg-orange-600 rounded-full px-5 gap-1.5">
                     <i class="hgi-stroke hgi-user-add-01 text-sm"></i> Add User
                 </button>
@@ -361,70 +361,6 @@
     </div>
 </main>
 
-<!-- ===== ADD USER MODAL ===== -->
-<dialog id="modal-add-user" class="modal">
-    <div class="modal-box rounded-2xl max-w-md">
-        <div class="flex items-center justify-between mb-5">
-            <h3 class="font-bold text-lg text-gray-900">Add New User</h3>
-            <form method="dialog">
-                <button class="btn btn-sm btn-ghost btn-circle text-gray-400">
-                    <i class="hgi-stroke hgi-cancel-01 text-lg"></i>
-                </button>
-            </form>
-        </div>
-
-        <div class="flex flex-col gap-4">
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="text-xs font-medium text-gray-500 mb-1 block">Full Name</label>
-                    <input type="text" placeholder="John Doe"
-                           class="input input-bordered input-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm"/>
-                </div>
-                <div>
-                    <label class="text-xs font-medium text-gray-500 mb-1 block">Role</label>
-                    <select class="select select-bordered select-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm">
-                        <option value="" disabled selected>Select role</option>
-                        <option>Admin</option>
-                        <option>Manager</option>
-                        <option>Cashier</option>
-                    </select>
-                </div>
-            </div>
-            <div>
-                <label class="text-xs font-medium text-gray-500 mb-1 block">Email</label>
-                <input type="email" placeholder="user@email.com"
-                       class="input input-bordered input-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm"/>
-            </div>
-            <div>
-                <label class="text-xs font-medium text-gray-500 mb-1 block">Phone</label>
-                <input type="tel" placeholder="+60 12-345 6789"
-                       class="input input-bordered input-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm"/>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="text-xs font-medium text-gray-500 mb-1 block">Password</label>
-                    <input type="password" placeholder="••••••••"
-                           class="input input-bordered input-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm"/>
-                </div>
-                <div>
-                    <label class="text-xs font-medium text-gray-500 mb-1 block">Confirm Password</label>
-                    <input type="password" placeholder="••••••••"
-                           class="input input-bordered input-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm"/>
-                </div>
-            </div>
-        </div>
-
-        <div class="flex gap-3 mt-5">
-            <form method="dialog" class="flex-1">
-                <button class="btn btn-sm w-full rounded-full border-gray-200 bg-white text-gray-500 hover:bg-gray-100">Cancel</button>
-            </form>
-            <button class="btn btn-sm flex-1 rounded-full bg-orange-500 text-white border-0 hover:bg-orange-600">
-                <i class="hgi-stroke hgi-user-add-01 text-sm"></i> Add User
-            </button>
-        </div>
-    </div>
-    <form method="dialog" class="modal-backdrop"><button>close</button></form>
-</dialog>
 
 <script>
     function selectUser(row) {

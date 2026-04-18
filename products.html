@@ -17,7 +17,7 @@
 <body class="h-screen flex flex-col">
 
 <main class="bg-gray-100 flex-1 overflow-hidden">
-    <div class="container mx-auto h-full flex flex-col py-4 gap-4 overflow-hidden">
+    <div class="container mx-auto h-full flex flex-col p-4 gap-4 overflow-hidden">
 
         <!-- Nav -->
         <nav class="flex items-center justify-between shrink-0 gap-4">
@@ -77,7 +77,7 @@
             <!-- Toolbar -->
             <div class="flex items-center justify-between shrink-0">
                 <p class="text-sm text-gray-500"><span class="font-bold text-gray-900">9</span> products found</p>
-                <button onclick="document.getElementById('modal-add-product').showModal()"
+                <button onclick="location.href='product-add.html'"
                         class="btn btn-sm bg-orange-500 text-white border-0 hover:bg-orange-600 rounded-full px-5 gap-1.5">
                     <i class="hgi-stroke hgi-plus-sign text-sm"></i> Add Product
                 </button>
@@ -491,82 +491,6 @@
 
     </div>
 </main>
-
-<!-- ===== ADD PRODUCT MODAL ===== -->
-<dialog id="modal-add-product" class="modal">
-    <div class="modal-box rounded-2xl max-w-lg">
-        <div class="flex items-center justify-between mb-5">
-            <h3 class="font-bold text-lg text-gray-900">Add New Product</h3>
-            <form method="dialog">
-                <button class="btn btn-sm btn-ghost btn-circle text-gray-400">
-                    <i class="hgi-stroke hgi-cancel-01 text-lg"></i>
-                </button>
-            </form>
-        </div>
-
-        <!-- Image upload -->
-        <div class="flex items-center justify-center mb-5">
-            <label class="w-full h-36 rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 flex flex-col items-center justify-center cursor-pointer hover:border-orange-400 hover:bg-orange-50 transition-colors gap-2">
-                <span class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
-                    <i class="hgi-stroke hgi-image-upload text-gray-400 text-2xl"></i>
-                </span>
-                <span class="text-sm text-gray-400">Click to upload product image</span>
-                <input type="file" class="hidden" accept="image/*"/>
-            </label>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-            <div class="col-span-2">
-                <label class="text-xs font-medium text-gray-500 mb-1 block">Product Name</label>
-                <input type="text" placeholder="e.g. Rainbow Cupcake"
-                       class="input input-bordered input-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm"/>
-            </div>
-            <div>
-                <label class="text-xs font-medium text-gray-500 mb-1 block">Category</label>
-                <select class="select select-bordered select-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm">
-                    <option value="" disabled selected>Select category</option>
-                    <option>Main Course</option>
-                    <option>Dessert</option>
-                    <option>Drinks</option>
-                    <option>Asian</option>
-                    <option>Western</option>
-                </select>
-            </div>
-            <div>
-                <label class="text-xs font-medium text-gray-500 mb-1 block">Price ($)</label>
-                <input type="number" placeholder="0.00" step="0.01"
-                       class="input input-bordered input-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm"/>
-            </div>
-            <div>
-                <label class="text-xs font-medium text-gray-500 mb-1 block">Stock Quantity</label>
-                <input type="number" placeholder="0"
-                       class="input input-bordered input-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm"/>
-            </div>
-            <div>
-                <label class="text-xs font-medium text-gray-500 mb-1 block">Status</label>
-                <select class="select select-bordered select-sm w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm">
-                    <option>Available</option>
-                    <option>Unavailable</option>
-                </select>
-            </div>
-            <div class="col-span-2">
-                <label class="text-xs font-medium text-gray-500 mb-1 block">Description</label>
-                <textarea rows="2" placeholder="Short product description..."
-                          class="textarea textarea-bordered w-full rounded-xl border-gray-200 focus:border-orange-400 focus:outline-none text-sm resize-none"></textarea>
-            </div>
-        </div>
-
-        <div class="flex gap-3 mt-5">
-            <form method="dialog" class="flex-1">
-                <button class="btn btn-sm w-full rounded-full border-gray-200 bg-white text-gray-500 hover:bg-gray-100">Cancel</button>
-            </form>
-            <button class="btn btn-sm flex-1 rounded-full bg-orange-500 text-white border-0 hover:bg-orange-600">
-                <i class="hgi-stroke hgi-plus-sign text-sm"></i> Add Product
-            </button>
-        </div>
-    </div>
-    <form method="dialog" class="modal-backdrop"><button>close</button></form>
-</dialog>
 
 <!-- ===== ADD CATEGORY MODAL ===== -->
 <dialog id="modal-add-category" class="modal">

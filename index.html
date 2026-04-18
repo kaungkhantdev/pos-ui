@@ -21,15 +21,15 @@
 </head>
 <body class="h-screen flex flex-col">
 
-<main class="bg-gray-100 flex-1 overflow-y-auto">
+<main class="bg-gray-100 flex-1 overflow-hidden">
     <!-- ===== MAIN LAYOUT ===== -->
-    <div class="container mx-auto grid grid-cols-[1fr_25rem] min-h-full">
+    <div class="container mx-auto h-full grid grid-cols-[1fr_25rem] gap-4 p-4 overflow-hidden">
 
         <!-- ===== LEFT: PRODUCT AREA ===== -->
-        <div class="flex flex-col pe-6 my-4 gap-6">
+        <div class="flex flex-col pe-4 gap-4 min-h-0">
 
             <!-- Explore Our Best Menu -->
-            <section class="flex-1 flex flex-col">
+            <section class="flex-1 flex flex-col min-h-0">
 
                 <!-- ===== TOP NAVBAR ===== -->
                 <nav class="pb-4 flex items-center justify-between shrink-0 z-20 gap-4">
@@ -123,8 +123,30 @@
                 </div>
 
                 <!-- Product grid -->
-                <div class="flex flex-col flex-1 min-h-0">
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 flex-1 content-start" id="productGrid">
+                <div class="flex flex-col flex-1 overflow-y-auto min-h-0">
+                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 content-start pb-2" id="productGrid">
+
+                        <!-- Product: Biscuit Mama with Susu -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="dessert">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&h=200&fit=crop&q=80"
+                                    alt="Biscuit Mama with Susu" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 21
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Biscuit Mama with Susu</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$6.00</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Product: Biscuit Mama with Susu -->
                         <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
@@ -329,7 +351,7 @@
         </div><!-- end left -->
 
         <!-- ===== RIGHT: ORDER PANEL ===== -->
-        <aside class="bg-white my-4 rounded-2xl flex flex-col overflow-hidden">
+        <aside class="bg-white rounded-2xl flex flex-col overflow-hidden">
 
             <!-- Current Order -->
             <div class="px-4 pt-3 pb-2 border-b border-gray-100 flex-1 overflow-y-auto min-h-0">
