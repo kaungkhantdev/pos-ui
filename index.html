@@ -21,15 +21,15 @@
 </head>
 <body class="h-screen flex flex-col">
 
-<main class="bg-gray-100 flex-1 overflow-hidden">
+<main class="bg-gray-100 flex-1 overflow-y-auto">
     <!-- ===== MAIN LAYOUT ===== -->
-    <div class="container mx-auto grid grid-cols-[1fr_25rem] h-full">
+    <div class="container mx-auto grid grid-cols-[1fr_25rem] min-h-full">
 
         <!-- ===== LEFT: PRODUCT AREA ===== -->
-        <div class="flex flex-col pe-6 my-4 gap-6 overflow-hidden">
+        <div class="flex flex-col pe-6 my-4 gap-6">
 
             <!-- Explore Our Best Menu -->
-            <section class="flex-1 flex flex-col min-h-0">
+            <section class="flex-1 flex flex-col">
 
                 <!-- ===== TOP NAVBAR ===== -->
                 <nav class="pb-4 flex items-center justify-between shrink-0 z-20 gap-4">
@@ -44,14 +44,20 @@
 
                         <!-- Nav tabs -->
                         <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5">
-                            <button class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-4 nav-tab" data-tab="menu">
+                            <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-4 nav-tab" data-tab="menu">
                                 <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> Menu
-                            </button>
+                            </a>
                             <a href="orders.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4 nav-tab" data-tab="orders">
                                 <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> Orders
                             </a>
                             <a href="reports.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4 nav-tab" data-tab="reports">
                                 <i class="hgi-stroke hgi-chart-bar-01 text-sm"></i> Reports
+                            </a>
+                            <a href="products.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4 nav-tab" data-tab="products">
+                                <i class="hgi-stroke hgi-package-01 text-sm"></i> Products
+                            </a>
+                            <a href="users.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4 nav-tab" data-tab="users">
+                                <i class="hgi-stroke hgi-user-group text-sm"></i> Users
                             </a>
                         </div>
                     </div>
@@ -117,206 +123,206 @@
                 </div>
 
                 <!-- Product grid -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 overflow-y-auto flex-1 min-h-0 content-start" id="productGrid">
+                <div class="flex flex-col flex-1 min-h-0">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 flex-1 content-start" id="productGrid">
 
-                    <!-- Product: Biscuit Mama with Susu -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="dessert">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&h=200&fit=crop&q=80"
-                                 alt="Biscuit Mama with Susu" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 21
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Biscuit Mama with Susu</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$6.00</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
+                        <!-- Product: Biscuit Mama with Susu -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="dessert">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&h=200&fit=crop&q=80"
+                                    alt="Biscuit Mama with Susu" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 21
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Biscuit Mama with Susu</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$6.00</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Product: Biscuit Mama with Susu -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="dessert">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&h=200&fit=crop&q=80"
-                                 alt="Biscuit Mama with Susu" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 21
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Biscuit Mama with Susu</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$6.00</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
+                        <!-- Product: Krosang Thats It -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="western">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&h=200&fit=crop&q=80"
+                                    alt="Krosang Thats It" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 19
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Krosang Thats It</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$7.80</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Product: Krosang Thats It -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="western">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&h=200&fit=crop&q=80"
-                                 alt="Krosang Thats It" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 19
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Krosang Thats It</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$7.80</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
+                        <!-- Product: Strawberry Picat -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="drinks">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1588165171080-c89acfa5ee83?w=400&h=200&fit=crop&q=80"
+                                    alt="Strawberry Picat" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 56
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Strawberry Picat</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$4.50</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Product: Strawberry Picat -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="drinks">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1588165171080-c89acfa5ee83?w=400&h=200&fit=crop&q=80"
-                                 alt="Strawberry Picat" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 56
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Strawberry Picat</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$4.50</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
+                        <!-- Product: Healthy Kids Meal -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="main">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=200&fit=crop&q=80"
+                                    alt="Healthy Kids Meal" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 16
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Healthy Kids Meal</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$8.30</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Product: Healthy Kids Meal -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="main">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&h=200&fit=crop&q=80"
-                                 alt="Healthy Kids Meal" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 16
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Healthy Kids Meal</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$8.30</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
+                        <!-- Product: Mangoo Cereal Milk -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="drinks">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=200&fit=crop&q=80"
+                                    alt="Mangoo Cereal Milk" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 18
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Mangoo Cereal Milk</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$9.50</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Product: Mangoo Cereal Milk -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="drinks">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=200&fit=crop&q=80"
-                                 alt="Mangoo Cereal Milk" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 18
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Mangoo Cereal Milk</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$9.50</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
+                        <!-- Product: Smoothie Brown Berry -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="drinks">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=200&fit=crop&q=80"
+                                    alt="Smoothie Brown Berry" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 18
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Smoothie Brown Berry</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$9.50</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Product: Smoothie Brown Berry -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="drinks">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=200&fit=crop&q=80"
-                                 alt="Smoothie Brown Berry" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 18
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Smoothie Brown Berry</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$9.50</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
+                        <!-- Product: Rainbow Cupcake -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="dessert">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400&h=200&fit=crop&q=80"
+                                    alt="Rainbow Cupcake" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 11
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Rainbow Cupcake</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$9.50</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Product: Rainbow Cupcake -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="dessert">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400&h=200&fit=crop&q=80"
-                                 alt="Rainbow Cupcake" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 11
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Rainbow Cupcake</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$9.50</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
+                        <!-- Product: Mie Gocengan Spicy -->
+                        <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
+                            data-cat="asian">
+                            <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
+                                <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&h=200&fit=crop&q=80"
+                                    alt="Mie Gocengan Spicy" class="w-full h-full object-cover"/>
+                                <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
+                                    Available: 8
+                                </span>
+                            </figure>
+                            <div class="card-body p-3">
+                                <p class="font-semibold text-gray-900 text-sm leading-tight">Mie Gocengan Spicy</p>
+                                <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-bold text-gray-900 text-sm">$9.50</span>
+                                    <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
+                                        <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
+
                     </div>
 
-                    <!-- Product: Mie Gocengan Spicy -->
-                    <div class="card bg-white shadow-sm hover:shadow-md transition-shadow cursor-pointer product-item rounded-2xl"
-                         data-cat="asian">
-                        <figure class="relative h-36 overflow-hidden rounded-t-2xl bg-gray-100">
-                            <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&h=200&fit=crop&q=80"
-                                 alt="Mie Gocengan Spicy" class="w-full h-full object-cover"/>
-                            <span class="absolute bottom-2 left-2 badge badge-soft badge-primary">
-                                Available: 8
-                            </span>
-                        </figure>
-                        <div class="card-body p-3">
-                            <p class="font-semibold text-gray-900 text-sm leading-tight">Mie Gocengan Spicy</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Price per portion</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="font-bold text-gray-900 text-sm">$9.50</span>
-                                <button class="btn btn-circle btn-sm bg-orange-500 border-0 text-white hover:bg-orange-600">
-                                    <i class="hgi-stroke hgi-shopping-basket-add-03 text-base"></i>
-                                </button>
-                            </div>
+                    <!-- Pagination -->
+                    <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-200 shrink-0">
+                        <div class="text-xs text-gray-500">
+                            Showing <span class="font-semibold text-gray-900">1-6</span> of <span class="font-semibold text-gray-900">24</span> orders
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button class="btn btn-sm btn-outline border-0 bg-gray-50 text-gray-600 hover:bg-gray-100 rounded-lg px-3">
+                                <i class="hgi-stroke hgi-arrow-left-double text-md"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline border-0 bg-orange-500 text-white hover:bg-orange-600 rounded-lg min-w-8 h-8">1</button>
+                            <button class="btn btn-sm btn-outline border-0 bg-gray-50 text-gray-600 hover:bg-gray-100 rounded-lg min-w-8 h-8">2</button>
+                            <button class="btn btn-sm btn-outline border-0 bg-gray-50 text-gray-600 hover:bg-gray-100 rounded-lg min-w-8 h-8">3</button>
+                            <span class="text-gray-400 px-1">...</span>
+                            <button class="btn btn-sm btn-outline border-0 bg-gray-50 text-gray-600 hover:bg-gray-100 rounded-lg min-w-8 h-8">5</button>
+                            <button class="btn btn-sm btn-outline border-0 bg-gray-50 text-gray-600 hover:bg-gray-100 rounded-lg px-3">
+                                <i class="hgi-stroke hgi-arrow-right-double text-md"></i>
+                            </button>
                         </div>
                     </div>
-
                 </div>
             </section>
 
@@ -482,6 +488,80 @@
     }
     startCountdown(12 * 3600 + 10 * 60 + 9);
 
+    // Pagination state
+    const PAGE_SIZE = 8;
+    let currentPage = 1;
+    let activeCat = 'all';
+
+    function getFilteredItems() {
+        return Array.from(document.querySelectorAll('.product-item')).filter(card =>
+            activeCat === 'all' || card.dataset.cat === activeCat
+        );
+    }
+
+    function renderPage(page) {
+        currentPage = page;
+        const items = getFilteredItems();
+        const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+        currentPage = Math.min(currentPage, totalPages);
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const end = start + PAGE_SIZE;
+
+        // Hide all, show only current page items
+        document.querySelectorAll('.product-item').forEach(card => card.style.display = 'none');
+        items.forEach((card, i) => {
+            card.style.display = (i >= start && i < end) ? '' : 'none';
+        });
+
+        // Update info
+        const from = items.length === 0 ? 0 : start + 1;
+        const to = Math.min(end, items.length);
+        document.getElementById('pageInfo').textContent =
+            items.length === 0 ? 'No items' : `Showing ${from}–${to} of ${items.length} items`;
+
+        // Render page buttons
+        const bar = document.getElementById('pageButtons');
+        bar.innerHTML = '';
+
+        // Prev button
+        const prev = document.createElement('button');
+        prev.className = 'join-item btn btn-xs h-8 min-h-0 border-gray-200 bg-white text-gray-500 hover:bg-gray-100' + (currentPage === 1 ? ' btn-disabled opacity-40' : '');
+        prev.innerHTML = '<i class="hgi-stroke hgi-arrow-left-01 text-xs"></i>';
+        prev.onclick = () => { if (currentPage > 1) renderPage(currentPage - 1); };
+        bar.appendChild(prev);
+
+        // Page number buttons (show up to 5 around current)
+        const range = 2;
+        for (let p = 1; p <= totalPages; p++) {
+            if (p === 1 || p === totalPages || (p >= currentPage - range && p <= currentPage + range)) {
+                const btn = document.createElement('button');
+                btn.className = 'join-item btn btn-xs h-8 min-h-0 border-gray-200 ' +
+                    (p === currentPage ? 'bg-orange-500 text-white border-orange-500 hover:bg-orange-600' : 'bg-white text-gray-600 hover:bg-gray-100');
+                btn.textContent = p;
+                btn.onclick = ((_p) => () => renderPage(_p))(p);
+                bar.appendChild(btn);
+            } else if (
+                (p === currentPage - range - 1 && p > 1) ||
+                (p === currentPage + range + 1 && p < totalPages)
+            ) {
+                const dots = document.createElement('button');
+                dots.className = 'join-item btn btn-xs h-8 min-h-0 border-gray-200 bg-white text-gray-400 btn-disabled';
+                dots.textContent = '…';
+                bar.appendChild(dots);
+            }
+        }
+
+        // Next button
+        const next = document.createElement('button');
+        next.className = 'join-item btn btn-xs h-8 min-h-0 border-gray-200 bg-white text-gray-500 hover:bg-gray-100' + (currentPage === totalPages ? ' btn-disabled opacity-40' : '');
+        next.innerHTML = '<i class="hgi-stroke hgi-arrow-right-01 text-xs"></i>';
+        next.onclick = () => { if (currentPage < totalPages) renderPage(currentPage + 1); };
+        bar.appendChild(next);
+
+        // Hide bar if only 1 page
+        document.getElementById('paginationBar').style.display = totalPages <= 1 ? 'none' : '';
+    }
+
     // Category filter
     function filterCat(btn, cat) {
         document.querySelectorAll('.category-btn').forEach(b => {
@@ -503,11 +583,12 @@
         btn.querySelector('.cat-label').classList.remove('font-normal', 'text-gray-400');
         btn.querySelector('.cat-label').classList.add('font-bold', 'text-gray-900');
 
-        document.querySelectorAll('.product-item').forEach(card => {
-            const show = cat === 'all' || card.dataset.cat === cat;
-            card.style.display = show ? '' : 'none';
-        });
+        activeCat = cat;
+        renderPage(1);
     }
+
+    // Init
+    renderPage(1);
 
     // Add to order helper
     function addToOrder(name, price, btn) {
