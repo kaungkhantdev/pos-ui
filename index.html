@@ -114,12 +114,69 @@
                         </span>
                         <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Western</span>
                     </button>
-                    <button class="flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 ml-auto group">
-                        <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                            <i class="hgi-stroke hgi-filter-horizontal text-gray-400 text-lg"></i>
-                        </span>
-                        <span class="text-xs font-normal text-gray-400 whitespace-nowrap">Filter</span>
-                    </button>
+                    <!-- Filter button + dropdown -->
+                    <div class="relative ml-auto" id="filterContainer">
+                        <button id="filterBtn" onclick="toggleFilter()"
+                                class="flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 group">
+                            <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center transition-colors" id="filterIconWrap">
+                                <i class="hgi-stroke hgi-filter-horizontal text-gray-400 text-lg" id="filterIcon"></i>
+                            </span>
+                            <span class="text-xs font-normal text-gray-400 whitespace-nowrap">Filter</span>
+                        </button>
+
+                        <!-- Active filter badge -->
+                        <span id="filterBadge" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-orange-500"></span>
+
+                        <!-- Dropdown panel -->
+                        <div id="filterPanel"
+                             class="hidden absolute right-0 top-full mt-1 w-64 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 p-4">
+
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-bold text-gray-900">Filter & Sort</span>
+                                <button onclick="resetFilters()" class="text-xs text-orange-500 hover:text-orange-600 font-medium">Reset all</button>
+                            </div>
+
+                            <!-- Sort By -->
+                            <div class="mb-4">
+                                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Sort By</p>
+                                <div class="grid grid-cols-2 gap-1.5" id="sortGroup">
+                                    <button onclick="setSort(this,'default')"  data-sort="default"  class="sort-btn text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-orange-500 text-white font-medium transition-all">Default</button>
+                                    <button onclick="setSort(this,'name')"     data-sort="name"     class="sort-btn text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-all">Name A–Z</button>
+                                    <button onclick="setSort(this,'price-asc')" data-sort="price-asc" class="sort-btn text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-all">Price ↑</button>
+                                    <button onclick="setSort(this,'price-desc')" data-sort="price-desc" class="sort-btn text-xs px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-all">Price ↓</button>
+                                </div>
+                            </div>
+
+                            <!-- Price Range -->
+                            <div class="mb-4">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Max Price</p>
+                                    <span class="text-xs font-bold text-orange-500" id="priceLabel">$20.00</span>
+                                </div>
+                                <input type="range" id="priceRange" min="1" max="20" step="0.5" value="20"
+                                       oninput="updatePrice(this.value)"
+                                       class="range range-xs w-full accent-orange-500"/>
+                                <div class="flex justify-between text-xs text-gray-400 mt-0.5">
+                                    <span>$1</span><span>$20</span>
+                                </div>
+                            </div>
+
+                            <!-- Availability -->
+                            <div class="mb-4">
+                                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Availability</p>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="inStockOnly" onchange="applyFilters()"
+                                           class="checkbox checkbox-xs border-gray-300 checked:border-orange-500 checked:bg-orange-500"/>
+                                    <span class="text-xs text-gray-700">In stock only (≥ 10)</span>
+                                </label>
+                            </div>
+
+                            <button onclick="applyFilters(); toggleFilter()"
+                                    class="btn btn-sm bg-gray-900 text-white hover:bg-gray-700 border-0 w-full rounded-lg text-xs font-semibold">
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Product grid -->
@@ -494,6 +551,7 @@
         const elH = document.getElementById('cd-h');
         const elM = document.getElementById('cd-m');
         const elS = document.getElementById('cd-s');
+        if (!elH || !elM || !elS) return;
         let remaining = durationSecs;
         const tick = () => {
             if (remaining <= 0) {
@@ -517,7 +575,8 @@
 
     function getFilteredItems() {
         return Array.from(document.querySelectorAll('.product-item')).filter(card =>
-            activeCat === 'all' || card.dataset.cat === activeCat
+            (activeCat === 'all' || card.dataset.cat === activeCat) &&
+            card.dataset.filtered !== 'hide'
         );
     }
 
@@ -538,12 +597,13 @@
         // Update info
         const from = items.length === 0 ? 0 : start + 1;
         const to = Math.min(end, items.length);
-        document.getElementById('pageInfo').textContent =
+        const pageInfo = document.getElementById('pageInfo');
+        if (pageInfo) pageInfo.textContent =
             items.length === 0 ? 'No items' : `Showing ${from}–${to} of ${items.length} items`;
 
         // Render page buttons
         const bar = document.getElementById('pageButtons');
-        bar.innerHTML = '';
+        if (!bar) return;
 
         // Prev button
         const prev = document.createElement('button');
@@ -581,7 +641,8 @@
         bar.appendChild(next);
 
         // Hide bar if only 1 page
-        document.getElementById('paginationBar').style.display = totalPages <= 1 ? 'none' : '';
+        const paginationBar = document.getElementById('paginationBar');
+        if (paginationBar) paginationBar.style.display = totalPages <= 1 ? 'none' : '';
     }
 
     // Category filter
@@ -611,6 +672,109 @@
 
     // Init
     renderPage(1);
+
+    // ── Filter / Sort ──────────────────────────────────────────────
+    let filterOpen = false;
+    let activeSort  = 'default';
+    let maxPrice    = 20;
+    let inStockOnly = false;
+
+    function toggleFilter() {
+        filterOpen = !filterOpen;
+        const panel = document.getElementById('filterPanel');
+        const wrap  = document.getElementById('filterIconWrap');
+        const icon  = document.getElementById('filterIcon');
+        panel.classList.toggle('hidden', !filterOpen);
+        wrap.classList.toggle('bg-orange-100', filterOpen);
+        wrap.classList.toggle('bg-gray-100',  !filterOpen);
+        icon.classList.toggle('text-orange-500', filterOpen);
+        icon.classList.toggle('text-gray-400',   !filterOpen);
+    }
+
+    // Close panel when clicking outside
+    document.addEventListener('click', (e) => {
+        if (filterOpen && !document.getElementById('filterContainer').contains(e.target)) {
+            filterOpen = false;
+            document.getElementById('filterPanel').classList.add('hidden');
+            document.getElementById('filterIconWrap').classList.replace('bg-orange-100','bg-gray-100');
+            document.getElementById('filterIcon').classList.replace('text-orange-500','text-gray-400');
+        }
+    });
+
+    function setSort(btn, sort) {
+        activeSort = sort;
+        document.querySelectorAll('.sort-btn').forEach(b => {
+            b.classList.remove('bg-orange-500','text-white');
+            b.classList.add('bg-white','text-gray-600');
+        });
+        btn.classList.add('bg-orange-500','text-white');
+        btn.classList.remove('bg-white','text-gray-600');
+    }
+
+    function updatePrice(val) {
+        maxPrice = parseFloat(val);
+        document.getElementById('priceLabel').textContent = '$' + parseFloat(val).toFixed(2);
+    }
+
+    function applyFilters() {
+        inStockOnly = document.getElementById('inStockOnly').checked;
+        const items = Array.from(document.querySelectorAll('.product-item'));
+
+        // Show/hide by price & stock
+        items.forEach(card => {
+            const price = parseFloat(card.querySelector('.font-bold.text-gray-900')?.textContent.replace('$','')) || 0;
+            const availText = card.querySelector('.badge')?.textContent || '';
+            const qty = parseInt(availText.replace(/\D/g,'')) || 0;
+            const priceOk = price <= maxPrice;
+            const stockOk = !inStockOnly || qty >= 10;
+            card.dataset.filtered = (priceOk && stockOk) ? 'show' : 'hide';
+        });
+
+        // Sort visible items in DOM
+        const grid = document.getElementById('productGrid');
+        const visible = items.filter(c => c.dataset.filtered !== 'hide');
+        const hidden  = items.filter(c => c.dataset.filtered === 'hide');
+
+        if (activeSort === 'name') {
+            visible.sort((a, b) => {
+                const na = a.querySelector('p.font-semibold')?.textContent.trim() || '';
+                const nb = b.querySelector('p.font-semibold')?.textContent.trim() || '';
+                return na.localeCompare(nb);
+            });
+        } else if (activeSort === 'price-asc' || activeSort === 'price-desc') {
+            visible.sort((a, b) => {
+                const pa = parseFloat(a.querySelector('.font-bold.text-gray-900')?.textContent.replace('$','')) || 0;
+                const pb = parseFloat(b.querySelector('.font-bold.text-gray-900')?.textContent.replace('$','')) || 0;
+                return activeSort === 'price-asc' ? pa - pb : pb - pa;
+            });
+        }
+
+        [...visible, ...hidden].forEach(c => grid.appendChild(c));
+
+        // Update badge visibility
+        const isFiltered = activeSort !== 'default' || maxPrice < 20 || inStockOnly;
+        document.getElementById('filterBadge').classList.toggle('hidden', !isFiltered);
+
+        // Re-paginate respecting filtered items
+        activeCat = activeCat; // keep category
+        renderPage(1);
+    }
+
+    function resetFilters() {
+        activeSort = 'default';
+        maxPrice = 20;
+        document.getElementById('priceRange').value = 20;
+        document.getElementById('priceLabel').textContent = '$20.00';
+        document.getElementById('inStockOnly').checked = false;
+        document.querySelectorAll('.sort-btn').forEach(b => {
+            b.classList.remove('bg-orange-500','text-white');
+            b.classList.add('bg-white','text-gray-600');
+        });
+        document.querySelector('.sort-btn[data-sort="default"]').classList.add('bg-orange-500','text-white');
+        document.querySelectorAll('.product-item').forEach(c => delete c.dataset.filtered);
+        document.getElementById('filterBadge').classList.add('hidden');
+        renderPage(1);
+    }
 
     // Add to order helper
     function addToOrder(name, price, btn) {
