@@ -14,49 +14,49 @@
         tailwind.config = { daisyui: { themes: ["light"] } }
     </script>
 </head>
-<body class="h-screen flex flex-col">
+<body class="min-h-screen flex flex-col lg:h-screen">
 
-<main class="bg-gray-100 flex-1 overflow-hidden">
-    <div class="container mx-auto h-full flex flex-col p-4 gap-4 overflow-hidden">
+<main class="bg-gray-100 flex-1 lg:overflow-hidden">
+    <div class="container mx-auto lg:h-full flex flex-col p-4 gap-4 lg:overflow-hidden">
 
-        <section class="flex-1 flex flex-col min-h-0">
+        <section class="flex-1 flex flex-col lg:min-h-0">
 
             <!-- Orders Header -->
-            <nav class="pb-4 flex items-center justify-between shrink-0 z-20 gap-4">
-                <div class="flex items-center">
+            <nav class="pb-4 flex flex-wrap items-center justify-between shrink-0 z-20 gap-2">
+                <div class="flex items-center min-w-0">
                     <div class="flex items-center gap-2 shrink-0">
                         <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
                             <i class="hgi-stroke hgi-shopping-basket-01 text-orange-500 text-xl"></i>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5">
-                        <a href="index.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                            <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> Menu
+                    <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5 overflow-x-auto">
+                        <a href="index.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                            <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> <span class="hidden sm:inline">Menu</span>
                         </a>
-                        <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-4 cursor-default">
-                            <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> Orders
+                        <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-2 sm:px-4 cursor-default shrink-0">
+                            <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> <span class="hidden sm:inline">Orders</span>
                         </a>
-                        <a href="reports.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                            <i class="hgi-stroke hgi-analytics-01 text-sm"></i> Reports
+                        <a href="reports.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                            <i class="hgi-stroke hgi-analytics-01 text-sm"></i> <span class="hidden sm:inline">Reports</span>
                         </a>
-                        <a href="products.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                            <i class="hgi-stroke hgi-package-01 text-sm"></i> Products
+                        <a href="products.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                            <i class="hgi-stroke hgi-package text-sm"></i> <span class="hidden sm:inline">Products</span>
                         </a>
-                        <a href="users.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                            <i class="hgi-stroke hgi-user-group text-sm"></i> Users
+                        <a href="users.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                            <i class="hgi-stroke hgi-user-group text-sm"></i> <span class="hidden sm:inline">Users</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="relative shrink-0">
+                <div class="relative w-full sm:w-auto shrink-0">
                     <input type="text"
                             placeholder="Search by order ID or customer"
-                            class="input input-bordered input-sm h-10 w-72 pl-4 pr-4 rounded-full bg-gray-50 border-gray-200 focus:outline-none focus:border-orange-400 text-sm text-gray-500"/>
+                            class="input input-bordered input-sm h-10 w-full sm:w-72 pl-4 pr-4 rounded-full bg-gray-50 border-gray-200 focus:outline-none focus:border-orange-400 text-sm text-gray-500"/>
                 </div>
             </nav>
 
             <!-- Order status filters -->
-            <div class="flex items-center gap-1 mb-4 shrink-0 border-b border-gray-200">
+            <div class="flex items-center gap-1 mb-4 shrink-0 border-b border-gray-200 overflow-x-auto">
                 <button class="order-filter flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-gray-900 relative" data-filter="all">
                     <span class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center cat-icon-bg">
                         <i class="hgi-stroke hgi-check-list text-orange-500 text-lg cat-icon"></i>
@@ -90,8 +90,8 @@
             </div>
 
             <!-- Orders grid -->
-            <div class="flex-1 overflow-y-auto min-h-0 flex flex-col">
-                <div class="grid grid-cols-3 gap-3 auto-rows-max">
+            <div class="flex-1 lg:overflow-y-auto lg:min-h-0 flex flex-col">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 auto-rows-max">
 
                     <!-- Order 1 — completed -->
                     <div class="bg-white rounded-2xl p-3 border border-gray-50 hover:border-orange-300 hover:shadow-sm cursor-pointer transition group order-item" data-status="completed">

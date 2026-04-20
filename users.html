@@ -14,45 +14,45 @@
         tailwind.config = { daisyui: { themes: ["light"] } }
     </script>
 </head>
-<body class="h-screen flex flex-col">
+<body class="min-h-screen flex flex-col lg:h-screen">
 
-<main class="bg-gray-100 flex-1 overflow-hidden">
-    <div class="container mx-auto h-full grid grid-cols-[1fr_22rem] gap-4 p-4 overflow-hidden">
+<main class="bg-gray-100 flex-1 lg:overflow-hidden">
+    <div class="container mx-auto lg:h-full grid grid-cols-1 lg:grid-cols-[1fr_22rem] gap-4 p-4 lg:overflow-hidden">
 
         <!-- ===== LEFT: USER LIST ===== -->
-        <div class="flex flex-col gap-4 overflow-hidden">
+        <div class="flex flex-col gap-4 lg:overflow-hidden">
 
             <!-- Nav -->
-            <nav class="flex items-center justify-between shrink-0 gap-4">
-                <div class="flex items-center">
+            <nav class="flex flex-wrap items-center justify-between shrink-0 gap-2">
+                <div class="flex items-center min-w-0">
                     <div class="flex items-center gap-2 shrink-0">
                         <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
                             <i class="hgi-stroke hgi-user-group text-orange-500 text-xl"></i>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5">
-                        <a href="index.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                            <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> Menu
+                    <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5 overflow-x-auto">
+                        <a href="index.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                            <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> <span class="hidden sm:inline">Menu</span>
                         </a>
-                        <a href="orders.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                            <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> Orders
+                        <a href="orders.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                            <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> <span class="hidden sm:inline">Orders</span>
                         </a>
-                        <a href="reports.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                            <i class="hgi-stroke hgi-analytics-01 text-sm"></i> Reports
+                        <a href="reports.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                            <i class="hgi-stroke hgi-analytics-01 text-sm"></i> <span class="hidden sm:inline">Reports</span>
                         </a>
-                        <a href="products.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                            <i class="hgi-stroke hgi-package-01 text-sm"></i> Products
+                        <a href="products.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                            <i class="hgi-stroke hgi-package text-sm"></i> <span class="hidden sm:inline">Products</span>
                         </a>
-                        <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-4 cursor-default">
-                            <i class="hgi-stroke hgi-user-group text-sm"></i> Users
+                        <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-2 sm:px-4 cursor-default shrink-0">
+                            <i class="hgi-stroke hgi-user-group text-sm"></i> <span class="hidden sm:inline">Users</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="relative shrink-0">
+                <div class="relative w-full sm:w-auto shrink-0">
                     <input type="text"
                            placeholder="Search users"
-                           class="input input-bordered input-sm h-10 w-64 pl-4 pr-4 rounded-full bg-gray-50 border-gray-200 focus:outline-none focus:border-orange-400 text-sm text-gray-500"/>
+                           class="input input-bordered input-sm h-10 w-full sm:w-64 pl-4 pr-4 rounded-full bg-gray-50 border-gray-200 focus:outline-none focus:border-orange-400 text-sm text-gray-500"/>
                 </div>
             </nav>
 
@@ -67,7 +67,7 @@
 
             <!-- User table -->
             <div class="bg-white rounded-2xl overflow-hidden flex-1 min-h-0 flex flex-col">
-                <div class="overflow-y-auto flex-1">
+                <div class="overflow-x-auto overflow-y-auto flex-1">
                     <table class="table table-sm w-full">
                         <thead class="sticky top-0 bg-white border-b border-gray-100">
                             <tr class="text-xs text-gray-400 font-medium">
@@ -231,7 +231,7 @@
         </div>
 
         <!-- ===== RIGHT: USER SETTINGS PANEL ===== -->
-        <aside class="bg-white rounded-2xl flex flex-col overflow-hidden">
+        <aside class="bg-white rounded-2xl flex flex-col lg:overflow-hidden">
 
             <!-- Profile header -->
             <div class="px-5 pt-5 pb-4 border-b border-gray-100 shrink-0">

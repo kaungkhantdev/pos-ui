@@ -14,47 +14,47 @@
         tailwind.config = { daisyui: { themes: ["light"] } }
     </script>
 </head>
-<body class="h-screen flex flex-col">
+<body class="min-h-screen flex flex-col lg:h-screen">
 
-<main class="bg-gray-100 flex-1 overflow-hidden">
-    <div class="container mx-auto h-full flex flex-col p-4 gap-4 overflow-hidden">
+<main class="bg-gray-100 flex-1 lg:overflow-hidden">
+    <div class="container mx-auto lg:h-full flex flex-col p-4 gap-4 lg:overflow-hidden">
 
         <!-- Nav -->
-        <nav class="flex items-center justify-between shrink-0 gap-4">
-            <div class="flex items-center">
+        <nav class="flex flex-wrap items-center justify-between shrink-0 gap-2">
+            <div class="flex items-center min-w-0">
                 <div class="flex items-center gap-2 shrink-0">
                     <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
                         <i class="hgi-stroke hgi-package text-orange-500 text-xl"></i>
                     </div>
                 </div>
-                <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5">
-                    <a href="index.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                        <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> Menu
+                <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5 overflow-x-auto">
+                    <a href="index.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                        <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> <span class="hidden sm:inline">Menu</span>
                     </a>
-                    <a href="orders.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                        <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> Orders
+                    <a href="orders.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                        <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> <span class="hidden sm:inline">Orders</span>
                     </a>
-                    <a href="reports.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                        <i class="hgi-stroke hgi-analytics-01 text-sm"></i> Reports
+                    <a href="reports.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                        <i class="hgi-stroke hgi-analytics-01 text-sm"></i> <span class="hidden sm:inline">Reports</span>
                     </a>
-                    <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-4 cursor-default">
-                        <i class="hgi-stroke hgi-package text-sm"></i> Products
+                    <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-2 sm:px-4 cursor-default shrink-0">
+                        <i class="hgi-stroke hgi-package text-sm"></i> <span class="hidden sm:inline">Products</span>
                     </a>
-                    <a href="users.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                        <i class="hgi-stroke hgi-user-group text-sm"></i> Users
+                    <a href="users.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                        <i class="hgi-stroke hgi-user-group text-sm"></i> <span class="hidden sm:inline">Users</span>
                     </a>
                 </div>
             </div>
 
-            <div class="relative shrink-0">
+            <div class="relative w-full sm:w-auto shrink-0">
                 <input type="text"
                        placeholder="Search products or categories"
-                       class="input input-bordered input-sm h-10 w-72 pl-4 pr-4 rounded-full bg-gray-50 border-gray-200 focus:outline-none focus:border-orange-400 text-sm text-gray-500"/>
+                       class="input input-bordered input-sm h-10 w-full sm:w-72 pl-4 pr-4 rounded-full bg-gray-50 border-gray-200 focus:outline-none focus:border-orange-400 text-sm text-gray-500"/>
             </div>
         </nav>
 
         <!-- Sub tabs -->
-        <div class="flex items-center gap-1 shrink-0 border-b border-gray-200">
+        <div class="flex items-center gap-1 shrink-0 border-b border-gray-200 overflow-x-auto">
             <button id="tab-products" onclick="switchTab('products')"
                     class="flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-gray-900 relative">
                 <span id="tab-products-icon" class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center">
@@ -72,7 +72,7 @@
         </div>
 
         <!-- ===== PRODUCTS PANEL ===== -->
-        <div id="panel-products" class="flex-1 flex flex-col overflow-hidden gap-4">
+        <div id="panel-products" class="flex-1 flex flex-col lg:overflow-hidden gap-4">
 
             <!-- Toolbar -->
             <div class="flex items-center justify-between shrink-0">
@@ -85,7 +85,7 @@
 
             <!-- Product table -->
             <div class="bg-white rounded-2xl overflow-hidden flex-1 min-h-0 flex flex-col">
-                <div class="overflow-y-auto flex-1">
+                <div class="overflow-x-auto overflow-y-auto flex-1">
                     <table class="table table-sm w-full">
                         <thead class="sticky top-0 bg-white border-b border-gray-100">
                             <tr class="text-xs text-gray-400 font-medium">

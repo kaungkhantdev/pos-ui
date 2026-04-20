@@ -19,21 +19,21 @@
         tailwind.config = { daisyui: { themes: ["light"] } }
     </script>
 </head>
-<body class="h-screen flex flex-col">
+<body class="min-h-screen flex flex-col lg:h-screen">
 
-<main class="bg-gray-100 flex-1 overflow-hidden">
+<main class="bg-gray-100 flex-1 lg:overflow-hidden">
     <!-- ===== MAIN LAYOUT ===== -->
-    <div class="container mx-auto grid grid-cols-[1fr] h-full">
+    <div class="container mx-auto grid grid-cols-1 lg:h-full">
 
         <!-- ===== REPORTS AREA ===== -->
-        <div class="flex flex-col pe-6 p-4 gap-6 h-full overflow-hidden">
+        <div class="flex flex-col p-4 gap-6 lg:h-full lg:overflow-hidden">
 
             <!-- ===== REPORTS SECTION ===== -->
-            <section class="flex-1 flex flex-col min-h-0">
+            <section class="flex-1 flex flex-col lg:min-h-0">
 
                 <!-- Reports Header -->
-                <nav class="pb-4 flex items-center justify-between shrink-0 z-20 gap-4">
-                    <div class="flex items-center">
+                <nav class="pb-4 flex flex-wrap items-center justify-between shrink-0 z-20 gap-2">
+                    <div class="flex items-center min-w-0">
                         <!-- Brand -->
                         <div class="flex items-center gap-2 shrink-0">
                             <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
@@ -42,27 +42,27 @@
                         </div>
 
                         <!-- Nav links -->
-                        <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5">
-                            <a href="index.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                                <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> Menu
+                        <div class="flex items-center gap-1 bg-white rounded-full px-1.5 py-1.5 overflow-x-auto">
+                            <a href="index.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                                <i class="hgi-stroke hgi-restaurant-01 text-sm"></i> <span class="hidden sm:inline">Menu</span>
                             </a>
-                            <a href="orders.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                                <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> Orders
+                            <a href="orders.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                                <i class="hgi-stroke hgi-shopping-basket-01 text-sm"></i> <span class="hidden sm:inline">Orders</span>
                             </a>
-                            <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-4 cursor-default">
-                                <i class="hgi-stroke hgi-analytics-01 text-sm"></i> Reports
+                            <a href="#" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-2 sm:px-4 cursor-default shrink-0">
+                                <i class="hgi-stroke hgi-analytics-01 text-sm"></i> <span class="hidden sm:inline">Reports</span>
                             </a>
-                            <a href="products.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                                <i class="hgi-stroke hgi-package-01 text-sm"></i> Products
+                            <a href="products.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                                <i class="hgi-stroke hgi-package text-sm"></i> <span class="hidden sm:inline">Products</span>
                             </a>
-                            <a href="users.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-4">
-                                <i class="hgi-stroke hgi-user-group text-sm"></i> Users
+                            <a href="users.html" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2 sm:px-4 shrink-0">
+                                <i class="hgi-stroke hgi-user-group text-sm"></i> <span class="hidden sm:inline">Users</span>
                             </a>
                         </div>
                     </div>
 
                     <!-- Date range picker -->
-                    <div class="shrink-0 flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
                         <div class="flex items-center gap-1 bg-white rounded-full px-1 py-1">
                             <button onclick="setRange('today', this)" class="btn btn-sm rounded-full border-0 bg-orange-500 text-white hover:bg-orange-600 px-2.5 quick-range">Today</button>
                             <button onclick="setRange('week', this)" class="btn btn-sm rounded-full border-0 bg-transparent text-gray-500 hover:bg-gray-100 px-2.5 quick-range">Week</button>
@@ -78,7 +78,7 @@
                 </nav>
 
                 <!-- Report type filters -->
-                <div class="flex items-center gap-1 mb-4 shrink-0 border-b border-gray-200">
+                <div class="flex items-center gap-1 mb-4 shrink-0 border-b border-gray-200 overflow-x-auto">
                     <button class="report-filter flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-gray-900 relative" data-report="sales">
                         <span class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center cat-icon-bg">
                             <i class="hgi-stroke hgi-sale-tag-01 text-orange-500 text-lg cat-icon"></i>
@@ -106,11 +106,11 @@
                 </div>
 
                 <!-- Reports content -->
-                <div class="flex-1 overflow-y-auto min-h-0">
+                <div class="flex-1 lg:overflow-y-auto lg:min-h-0">
                     <!-- Sales Section -->
                     <div class="space-y-3 report-section" data-report="sales">
                         <!-- Sales Summary Cards -->
-                        <div class="grid grid-cols-4 gap-3">
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                             <div class="bg-white rounded-2xl p-3 hover:border-orange-300 hover:shadow-sm transition">
                                 <div class="flex items-center justify-between">
                                     <div>
@@ -170,7 +170,7 @@
                         </div>
 
                         <!-- Top Products + Chart side by side -->
-                        <div class="grid grid-cols-[1fr_1.4fr] gap-3">
+                        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-3">
 
                         <!-- Top Products -->
                         <div class="bg-white rounded-2xl p-4">
@@ -286,7 +286,7 @@
                                     <i class="hgi-stroke hgi-download-01 text-xs"></i> Export
                                 </button>
                             </div>
-                            <div class="grid grid-cols-3 gap-3 mb-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
                                 <div class="flex items-center gap-2 p-2.5 bg-gray-50 rounded-lg">
                                     <div class="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center shrink-0">
                                         <i class="hgi-stroke hgi-money-01 text-green-500 text-sm"></i>
@@ -333,7 +333,7 @@
 
                     <!-- Products Section -->
                     <div class="hidden space-y-3 report-section" data-report="products">
-                        <div class="grid grid-cols-3 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="bg-white rounded-2xl p-3 hover:border-blue-300 hover:shadow-sm transition">
                                 <div class="flex items-center justify-between">
                                     <div>
@@ -433,7 +433,7 @@
 
                     <!-- Customers Section -->
                     <div class="hidden space-y-3 report-section" data-report="customers">
-                        <div class="grid grid-cols-3 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="bg-white rounded-2xl p-3 hover:border-green-300 hover:shadow-sm transition">
                                 <div class="flex items-center justify-between">
                                     <div>
@@ -521,7 +521,7 @@
 
                     <!-- Inventory Section -->
                     <div class="hidden space-y-3 report-section" data-report="inventory">
-                        <div class="grid grid-cols-3 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="bg-white rounded-2xl p-3 hover:border-orange-300 hover:shadow-sm transition">
                                 <div class="flex items-center justify-between">
                                     <div>
