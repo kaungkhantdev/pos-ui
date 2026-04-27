@@ -66,56 +66,60 @@
                     <div class="relative w-full sm:w-auto shrink-0">
                         <input type="text"
                                 placeholder="Find food or beverages"
-                                class="input input-bordered input-sm h-10 w-full sm:w-72 pl-4 pr-4 rounded-full bg-gray-50 border-gray-200 focus:outline-none focus:border-orange-400 text-sm text-gray-500"/>
+                                class="input input-bordered input-sm h-11 w-full sm:w-60 pl-4 pr-4 rounded-full bg-gray-50 border-gray-200 focus:outline-none focus:border-orange-400 text-sm text-gray-500"/>
                     </div>
                 </nav>
 
                 <!-- Category filter tabs -->
-                <div class="flex items-center gap-1 mb-4 shrink-0 border-b border-gray-200 overflow-x-auto">
-                    <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
-                            data-cat="all" onclick="filterCat(this, 'all')">
-                        <span class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center cat-icon-bg">
-                            <i class="hgi-stroke hgi-grid-view text-orange-500 text-lg cat-icon"></i>
-                        </span>
-                        <span class="text-xs font-bold text-gray-900 cat-label whitespace-nowrap">All Menu</span>
-                    </button>
-                    <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
-                            data-cat="main" onclick="filterCat(this, 'main')">
-                        <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
-                            <i class="hgi-stroke hgi-steak text-gray-400 text-lg cat-icon"></i>
-                        </span>
-                        <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Main Course</span>
-                    </button>
-                    <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
-                            data-cat="dessert" onclick="filterCat(this, 'dessert')">
-                        <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
-                            <i class="hgi-stroke hgi-steak  text-gray-400 text-lg cat-icon"></i>
-                        </span>
-                        <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Dessert</span>
-                    </button>
-                    <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
-                            data-cat="drinks" onclick="filterCat(this, 'drinks')">
-                        <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
-                            <i class="hgi-stroke hgi-steak  text-gray-400 text-lg cat-icon"></i>
-                        </span>
-                        <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Drinks</span>
-                    </button>
-                    <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
-                            data-cat="asian" onclick="filterCat(this, 'asian')">
-                        <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
-                            <i class="hgi-stroke hgi-noodles text-gray-400 text-lg cat-icon"></i>
-                        </span>
-                        <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Asian</span>
-                    </button>
-                    <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
-                            data-cat="western" onclick="filterCat(this, 'western')">
-                        <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
-                            <i class="hgi-stroke hgi-steak  text-gray-400 text-lg cat-icon"></i>
-                        </span>
-                        <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Western</span>
-                    </button>
-                    <!-- Filter button + dropdown -->
-                    <div class="relative ml-auto" id="filterContainer">
+                <div class="flex items-center mb-4 shrink-0 border-b border-gray-200">
+                    <!-- Scrollable category tabs -->
+                    <div class="flex items-center gap-1 overflow-x-auto flex-1">
+                        <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-gray-900 relative group"
+                                data-cat="all" onclick="filterCat(this, 'all')">
+                            <span class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center cat-icon-bg">
+                                <i class="hgi-stroke hgi-grid-view text-orange-500 text-lg cat-icon"></i>
+                            </span>
+                            <span class="text-xs font-bold text-gray-900 cat-label whitespace-nowrap">All Menu</span>
+                        </button>
+                        <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
+                                data-cat="main" onclick="filterCat(this, 'main')">
+                            <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
+                                <i class="hgi-stroke hgi-steak text-gray-400 text-lg cat-icon"></i>
+                            </span>
+                            <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Main Course</span>
+                        </button>
+                        <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
+                                data-cat="dessert" onclick="filterCat(this, 'dessert')">
+                            <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
+                                <i class="hgi-stroke hgi-steak text-gray-400 text-lg cat-icon"></i>
+                            </span>
+                            <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Dessert</span>
+                        </button>
+                        <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
+                                data-cat="drinks" onclick="filterCat(this, 'drinks')">
+                            <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
+                                <i class="hgi-stroke hgi-steak text-gray-400 text-lg cat-icon"></i>
+                            </span>
+                            <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Drinks</span>
+                        </button>
+                        <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
+                                data-cat="asian" onclick="filterCat(this, 'asian')">
+                            <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
+                                <i class="hgi-stroke hgi-noodles text-gray-400 text-lg cat-icon"></i>
+                            </span>
+                            <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Asian</span>
+                        </button>
+                        <button class="category-btn flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 border-b-2 border-transparent relative group"
+                                data-cat="western" onclick="filterCat(this, 'western')">
+                            <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center cat-icon-bg">
+                                <i class="hgi-stroke hgi-steak text-gray-400 text-lg cat-icon"></i>
+                            </span>
+                            <span class="text-xs font-normal text-gray-400 cat-label whitespace-nowrap">Western</span>
+                        </button>
+                    </div>
+
+                    <!-- Filter button pinned to the right, outside the scroll -->
+                    <div class="relative shrink-0" id="filterContainer">
                         <button id="filterBtn" onclick="toggleFilter()"
                                 class="flex flex-col items-center gap-1.5 px-4 pb-3 pt-1 group">
                             <span class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center transition-colors" id="filterIconWrap">
