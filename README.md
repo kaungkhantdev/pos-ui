@@ -1,6 +1,6 @@
 # POS UI
 
-A modern Point of Sale (POS) web interface built with HTML, Tailwind CSS, and DaisyUI.
+A modern Point of Sale (POS) web interface built with HTML, Tailwind CSS, and Flowbite.
 
 ![Home](img/home.png)
 
@@ -16,7 +16,7 @@ A modern Point of Sale (POS) web interface built with HTML, Tailwind CSS, and Da
 ## Tech Stack
 
 - HTML5
-- [Tailwind CSS](https://tailwindcss.com/) + [DaisyUI](https://daisyui.com/)
+- [Tailwind CSS](https://tailwindcss.com/) + [Flowbite](https://flowbite.com/)
 - [Hugeicons](https://hugeicons.com/) — icon set
 
 ## Getting Started
